@@ -4,6 +4,7 @@ services:
   - type: web
     name: adboard-stylist
     runtime: node
+    rootDir: adboard-stylist
     plan: free
     buildCommand: npm run setup && npm run build
     startCommand: npm start
