@@ -1,0 +1,25 @@
+# Render blueprint: one free web service that runs the API and serves the built site.
+# In Render choose New > Blueprint and pick this repository.
+services:
+  - type: web
+    name: adboard-stylist
+    runtime: node
+    plan: free
+    buildCommand: npm run setup && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      # Free testing: fixed sample data, no AI calls. Set to false once a key is added.
+      - key: TEST_MODE
+        value: "true"
+      # Secrets: Render asks for these in the dashboard. Leave blank if unused.
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: FASHN_API_KEY
+        sync: false
